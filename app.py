@@ -11,8 +11,7 @@ from suara import SistemSuara
 
 
 def muat_font():
-    """Windows: muat file .ttf/.otf dari folder 'font/' (jika ada) supaya Poppins tersedia
-    tanpa harus dipasang. Dipanggil saat file ini diimpor, sebelum jendela dibuat."""
+
     folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), "font")
     if os.name != "nt" or not os.path.isdir(folder):
         return
