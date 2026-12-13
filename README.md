@@ -46,7 +46,7 @@ QuizAsek/
 ## Kelompok
 | Nama | NIM | Bagian |
 |------|-----|--------|
-| [Nama 1] | [NIM] | Source Code Aplikasi |
+| Rully Mahfud Masdhuki |26031554105 | Source Code Aplikasi & UI/UX design |
 | [Nama 2] | [NIM] | Laporan Akhir Proyek |
 | [Nama 3] | [NIM] | UI/UX Aplikasi |
 
