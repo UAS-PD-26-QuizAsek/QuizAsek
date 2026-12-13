@@ -5,7 +5,7 @@ FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "progres.json")
 
 
 def muat():
-    """Level tertinggi yang terbuka. Awal = 1."""
+
     try:
         with open(FILE, "r", encoding="utf-8") as f:
             return max(1, int(json.load(f).get("level_terbuka", 1)))
