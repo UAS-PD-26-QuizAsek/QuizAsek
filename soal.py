@@ -22,7 +22,7 @@ SOAL = {
             "kunci": 1
         },
         {
-            "soal": "Salah satu upaya dalam memeberabtas kemiskinan di suatu negara adalah dengan",
+            "soal": "Salah satu upaya dalam memberantas kemiskinan di suatu negara adalah dengan",
             "pilihan": ["Menurunkan grafik kemiskinan", "Membuat laporan palsu", "Meningkatkan kualitas pendidikan", "naikin pajak"],
             "kunci": 2
         }
