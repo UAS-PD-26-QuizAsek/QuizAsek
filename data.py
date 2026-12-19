@@ -129,7 +129,3 @@ GAYA = {
     "persen":  ("Poppins SemiBold", 96, "#000000", False),
     "hasil":   ("Poppins", 40, "#000000", False),
 }
-        print(f"{len(hasil)} masalah ditemukan:")
-        print("\n".join(" - " + m for m in hasil))
-    else:
-        print("Data aman: tidak ada file hilang, nama dobel, atau tujuan salah.")
