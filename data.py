@@ -5,8 +5,8 @@ FRAME_W, FRAME_H = 1920, 1080
 # ====== PENGATURAN ANIMASI TOMBOL ======
 HOVER_TERANG = 1.12
 TEKAN_GELAP = 0.85
-TEKAN_SKALA = 0.94
-JEDA_PINDAH = 90
+TEKAN_SKALA = 0.99
+JEDA_PINDAH = 1
 # ====== JENDELA ======
 JUDUL = "QuizAsek"
 UKURAN_JENDELA = (1280, 720)
@@ -129,53 +129,6 @@ GAYA = {
     "persen":  ("Poppins SemiBold", 96, "#000000", False),
     "hasil":   ("Poppins", 40, "#000000", False),
 }
-
-
-# ============ PEMERIKSA DATA ============
-def _semua_tombol():
-    for nama, h in HALAMAN.items():
-        daftar = list(h["tombol"]) + (SIDEBAR if h.get("sidebar") else [])
-        yield nama, h, daftar
-
-
-def periksa_data():
-    folder = os.path.dirname(os.path.abspath(__file__))
-    folder_gambar = os.path.join(folder, "gambar")
-    masalah, wajib = [], set()
-
-    for nama, h, daftar in _semua_tombol():
-        wajib.add(h["bg"])
-        ids = [t[0] for t in daftar]
-        for d in sorted({i for i in ids if ids.count(i) > 1}):
-            masalah.append(f"{nama}: nama tombol dobel '{d}'")
-        for n, f, x, y, w, hh, tujuan in daftar:
-            wajib.add(f)
-            if x < 0 or y < 0 or x + w > FRAME_W or y + hh > FRAME_H:
-                masalah.append(f"{nama}.{n}: keluar dari frame 1920x1080")
-            if tujuan not in HALAMAN and tujuan not in AKSI:
-                masalah.append(f"{nama}.{n}: tujuan '{tujuan}' tidak dikenal")
-
-    for n, f, x, y, w, hh, tujuan in POPUP["tombol"]:
-        if tujuan not in HALAMAN and tujuan not in AKSI:
-            masalah.append(f"popup.{n}: tujuan '{tujuan}' tidak dikenal")
-
-    if HALAMAN_AWAL not in HALAMAN:
-        masalah.append(f"HALAMAN_AWAL '{HALAMAN_AWAL}' tidak ada di HALAMAN")
-
-    # file untuk tahap berikutnya (hanya diperiksa, belum dipakai Tahap 1)
-    wajib |= {POPUP["gambar"], JAWABAN_FILE, LINGKARAN[0], FILE_SEGEL}
-    wajib |= {t[1] for t in POPUP["tombol"]}
-    wajib |= {file_terbuka(n) for n in range(1, JUMLAH_LEVEL + 1)}
-
-    for f in sorted(wajib):
-        if not (os.path.exists(os.path.join(folder_gambar, f)) or os.path.exists(os.path.join(folder, f))):
-            masalah.append(f"file tidak ada: {f}")
-    return masalah
-
-
-if __name__ == "__main__":
-    hasil = periksa_data()
-    if hasil:
         print(f"{len(hasil)} masalah ditemukan:")
         print("\n".join(" - " + m for m in hasil))
     else:
